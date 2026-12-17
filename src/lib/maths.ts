@@ -66,3 +66,19 @@ export function challengePair(rand = Math.random): [number, number] {
     if (a !== b && gcd(a, b) > 1 && lcm(a, b) <= 120) return a < b ? [a, b] : [b, a]
   }
 }
+
+/** Any pair for exploring: a mix of shared-factor pairs and coprime ones like (8, 23). */
+export function randomPair(rand = Math.random): [number, number] {
+  const r = (lo: number, hi: number) => lo + Math.floor(rand() * (hi - lo + 1))
+  if (rand() < 0.6) {
+    const g = r(2, 9)
+    for (;;) {
+      const x = r(1, 8), y = r(1, 8)
+      if (x !== y && gcd(x, y) === 1) return [g * x, g * y]
+    }
+  }
+  for (;;) {
+    const x = r(3, 40), y = r(3, 40)
+    if (x !== y) return [x, y]
+  }
+}

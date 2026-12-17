@@ -1,8 +1,10 @@
 <script lang="ts">
   import FrameSync from './labs/frame-sync/FrameSync.svelte'
+  import Clapping from './labs/clapping/Clapping.svelte'
 
   const labs = [
     { id: 'frame-sync', title: 'Frame Sync', blurb: 'Two lights, two rhythms. When do they flash together?', topics: 'Primes · HCF · LCM', component: FrameSync },
+    { id: 'clapping', title: 'Clapping Music', blurb: 'Steve Reich\'s phase piece: shift a rhythm until it comes back.', topics: 'Rotation · HCF · Averages', component: Clapping },
   ]
 
   let hash = $state(location.hash.slice(2))

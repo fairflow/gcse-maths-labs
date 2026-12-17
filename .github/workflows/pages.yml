@@ -17,8 +17,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HAS_AI_KEY: ${{ secrets.AI_DEPLOY_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
+      # Clapping Music follower: built from Lean in fairflow/AI and copied in, not duplicated.
+      # Needs the AI_DEPLOY_KEY secret (a read-only deploy key on fairflow/AI); without it a placeholder is used.
+      - name: Fetch Clapping Music follower from fairflow/AI
+        if: env.HAS_AI_KEY == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: fairflow/AI
+          ref: music
+          ssh-key: ${{ secrets.AI_DEPLOY_KEY }}
+          sparse-checkout: Music/clapping
+          path: vendor/ai
       - uses: actions/setup-node@v4
         with:
           node-version: 22

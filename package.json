@@ -4,7 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "vendor": "rm -rf vendor/ai && git clone -q --depth 1 --filter=blob:none --sparse -b music git@github.com:fairflow/AI.git vendor/ai && git -C vendor/ai sparse-checkout set Music/clapping",
+    "predev": "node scripts/vendor-clapping.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/vendor-clapping.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"

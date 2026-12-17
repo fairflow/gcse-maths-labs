@@ -12,6 +12,7 @@ Link to a lab directly with `#/<lab>` or a tab with `#/<lab>/<tab>`, e.g. `#/fra
 | Lab | Topics | Spec |
 | --- | --- | --- |
 | Frame Sync | Primes, prime factorisation, HCF, LCM | [`spec/frame-sync.wl`](spec/frame-sync.wl) |
+| Clapping Music | Rotation, HCF/LCM, averages and range | [`spec/clapping.wl`](spec/clapping.wl) |
 
 ## How a lab is made
 
@@ -20,6 +21,17 @@ Link to a lab directly with `#/<lab>` or a tab with `#/<lab>/<tab>`, e.g. `#/fra
    with `Manipulate`. The spec is the source of truth.
 2. **App in Svelte.** `src/labs/<lab>/` follows the spec section by section.
    Shared maths lives in `src/lib/maths.ts`.
+
+## Shared pieces from other repos
+
+The Clapping Music lab embeds the **Clapping Music follower**, which is built from Lean in
+`fairflow/AI` (`Music/clapping`, branch `music`). It is not copied into this repo:
+
+- CI checks out just that folder into `vendor/ai` using the `AI_DEPLOY_KEY` secret
+  (a read-only deploy key on `fairflow/AI`), and `scripts/vendor-clapping.mjs` copies the
+  page to `public/clapping/` before each build.
+- Locally, `npm run vendor` does the same sparse checkout over SSH.
+- Without it, the build still works and shows a placeholder.
 
 ## Developing
 

@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Clapping Music follower, fetched from fairflow/AI at build time
+vendor/
+public/clapping/
